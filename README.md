@@ -3,7 +3,7 @@
 Start by making sure the appropriate directories exist:
 
     mkdir -p ~/.config/{bat/themes,environment.d,eza,fish/{completions,conf.d,functions,themes},ghostty,helix/themes,kitty,lazygit,micro/colorschemes,mpv/{fonts,scripts,script-opts},nvim/lua/plugins,tig,tmux/config,xplr/plugins,yazi}
-    mkdir -p ~/.local/{bin,share/mc/skins}
+    mkdir -p ~/.local/{bin,share/mc/skins,etc}
     mkdir -p ~/.vim/pack/vendor/start
     mkdir -p ~/.zsh
 
