@@ -37,5 +37,9 @@ if status is-interactive
     # Use --no-hidden to turn *off* grepping hidden files.
     set -x RIPGREP_CONFIG_PATH ~/.ripgreprc
 
+    # Just setting LYNX_CFG_PATH didn't seem to work for me?
+    set -x LYNX_CFG ~/.local/etc/lynx.cfg
+    set -x LYNX_LSS ~/.local/etc/lynx.lss
+
     fastfetch
 end
