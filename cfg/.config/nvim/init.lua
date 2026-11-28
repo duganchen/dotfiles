@@ -14,29 +14,30 @@
 -- and Oil instead of mini.files.
 
 vim.pack.add({
-	{ src = "git@github.com:catppuccin/nvim",         name = "catppuccin" },
-	"git@github.com:neovim/nvim-lspconfig.git",
+	{ src = "https://github.com/catppuccin/nvim.git",         name = "catppuccin" },
+	"https://github.com/neovim/nvim-lspconfig.git",
 	-- still want this Tim Pope plugin
-	"git@github.com:tpope/vim-sleuth.git",
-	"git@github.com:nvim-treesitter/nvim-treesitter.git",
-	"git@github.com:hjson/vim-hjson.git",
+	"https://github.com/tpope/vim-sleuth.git",
+	"https://github.com/nvim-treesitter/nvim-treesitter.git",
+	"https://github.com/hjson/vim-hjson.git",
 	"https://gitlab.com/HiPhish/rainbow-delimiters.nvim.git",
 	-- Yeah lets's just do all of these
 	{ src = "git@github.com:nvim-mini/mini.nvim.git", version = "stable" },
-	"git@github.com:rafamadriz/friendly-snippets.git",
-	"git@github.com:folke/lazydev.nvim.git",
-	"git@github.com:mason-org/mason.nvim.git",
-	"git@github.com:mason-org/mason-lspconfig.nvim.git",
-	"git@github.com:stevearc/conform.nvim.git",
-	"git@github.com:nvim-treesitter/nvim-treesitter-textobjects.git",
+	"https://github.com/rafamadriz/friendly-snippets.git",
+	"https://github.com/folke/lazydev.nvim.git",
+	"https://github.com/mason-org/mason.nvim.git",
+	"https://github.com/mason-org/mason-lspconfig.nvim.git",
+	"https://github.com/stevearc/conform.nvim.git",
+	"https://github.com/nvim-treesitter/nvim-treesitter-textobjects.git",
 
 	-- Popular and well-tested, so why not.
-	-- Telescope's recommendation is to pin to the latest releast tag.
-	"git@github.com:nvim-lua/plenary.nvim.git",
-	{ src = "git@github.com:nvim-telescope/telescope.nvim.git", version = "v0.2.1" },
-	"git@github.com:nvim-telescope/telescope-file-browser.nvim.git",
+	-- Telescope's recommendation is to pin to the latest release tag.
+	"https://github.com/nvim-lua/plenary.nvim.git",
+	{ src = "https://github.com/nvim-telescope/telescope.nvim.git", version = "v0.2.1" },
+	-- This is there because mini.starter uses it
+	"https://github.com/nvim-telescope/telescope-file-browser.nvim",
 
-	"git@github.com:stevearc/oil.nvim.git"
+	"https://github.com/stevearc/oil.nvim.git"
 })
 
 require("lazydev").setup({
