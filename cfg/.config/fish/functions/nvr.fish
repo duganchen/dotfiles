@@ -4,6 +4,6 @@ function nvr --wraps='nvim --server /tmp/nvimsocket --remote' --description 'ali
         return 1
     end
     if count $argv > /dev/null
-        nvim --server /tmp/nvimsocket --remote $argv
+        nvim --server /tmp/nvimsocket --remote (realpath $argv)
     end
 end
