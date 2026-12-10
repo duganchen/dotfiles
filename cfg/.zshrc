@@ -112,6 +112,7 @@ if whence -p zsh-patina; then
 fi
 
 if [ -r /etc/zsh_command_not_found ]; then
+  export COMMAND_NOT_FOUND_INSTALL_PROMPT=1
   . /etc/zsh_command_not_found
 fi
 
