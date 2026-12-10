@@ -54,5 +54,10 @@ if whence -p zsh-patina; then
   eval "$(zsh-patina activate)" 
 fi
 
+if [ -r /etc/zsh_command_not_found ]; then
+  . /etc/zsh_command_not_found
+fi
+
+
 export EDITOR=nvim
 export VISUAL=nvim
