@@ -59,20 +59,27 @@ export LESS_TERMCAP_us=$'\E[1;32m'     # begin underline
 export LESS_TERMCAP_ue=$'\E[0m'        # reset underline
 export MANROFFOPT="-c"
 
-# Take advantage of $LS_COLORS for completion as well
-zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
-zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
-
 # Kali stuff end
 
 autoload -Uz compinit && compinit
 
 # This is where order matters. fzf-tab goes after compinit, but before
 # zsh-autosuggestions
-source ~/.zsh/fzf-tab/fzf-tab.plugin.zsh
 
-source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 
+if whence -p fzf > /dev/null; then
+  source <(fzf --zsh)
+else
+  # Do I really need this if I have the FZF keybindings? Hmmm
+
+  # Kali
+  # Take advantage of $LS_COLORS for completion as well
+  zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+  zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
+
+  source ~/.zsh/fzf-tab/fzf-tab.plugin.zsh
+  source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
 
 # This looks good with a Yaru terminal. The Pure prompt certainly does not.
 source ~/.zsh/spaceship-prompt/spaceship.zsh
@@ -85,10 +92,6 @@ alias ls='ls --color=auto'
 
 if whence -p zoxide > /dev/null; then
   eval "$(zoxide init zsh)"
-fi
-
-if whence -p fzf > /dev/null; then
-  source <(fzf --zsh)
 fi
 
 if [ -f ~/.zsh/local.zsh ]; then
