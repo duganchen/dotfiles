@@ -110,8 +110,8 @@ fi
 # This is clearly the best syntax highlighting plugin
 # https://github.com/michel-kraemer/zsh-patina
 # https://www.reddit.com/r/commandline/comments/1s618ty/zshpatina_a_blazingly_fast_zsh_syntax_highlighter/
-if whence -p zsh-patina; then
-  eval "$(zsh-patina activate)" 
+if whence -p zsh-patina > /dev/null; then
+  eval "$(zsh-patina activate)"
 fi
 
 if [ -r /etc/zsh_command_not_found ]; then
