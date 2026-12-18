@@ -66,19 +66,21 @@ autoload -Uz compinit && compinit
 # This is where order matters. fzf-tab goes after compinit, but before
 # zsh-autosuggestions
 
+# Kali
+# Take advantage of $LS_COLORS for completion as well
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
+
+if [[ -f ~/.zsh/fzf-tab/fzf-tab.plugin.zsh ]]; then
+  source ~/.zsh/fzf-tab/fzf-tab.plugin.zsh
+fi
+
+if [[ -f ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+  source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
 
 if whence -p fzf > /dev/null; then
   source <(fzf --zsh)
-else
-  # Do I really need this if I have the FZF keybindings? Hmmm
-
-  # Kali
-  # Take advantage of $LS_COLORS for completion as well
-  zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
-  zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
-
-  source ~/.zsh/fzf-tab/fzf-tab.plugin.zsh
-  source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 fi
 
 # This looks good with a Yaru terminal. The Pure prompt certainly does not.
