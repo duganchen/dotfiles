@@ -1,8 +1,9 @@
+hwdec=no
 vo=gpu-next
 profile=high-quality
-save-position-on-quit
 video-sync=display-resample
 interpolation
+save-position-on-quit
 save-watch-history
 write-filename-in-watch-later-config
 
