@@ -3,6 +3,8 @@ profile=high-quality
 save-position-on-quit
 video-sync=display-resample
 interpolation
+save-watch-history
+write-filename-in-watch-later-config
 
 # Blend deinterlacing options, since we no longer have -vf pp=lb
 # mpv --vf=lavfi=[yadif=0:-1:0,tblend=all_mode=average]
