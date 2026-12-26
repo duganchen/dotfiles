@@ -2,7 +2,7 @@
 
 Start by making sure the appropriate directories exist:
 
-    mkdir -p ~/.config/{bat/themes,environment.d,eza,fish/{completions,conf.d,functions,themes},ghostty,helix/themes,kitty,lazygit,micro/colorschemes,mpv/{fonts,scripts,script-opts},nvim/{lua/plugins,after/ftplugin},tig,tmux/config,xplr/plugins,yazi}
+    mkdir -p ~/.config/{bat/themes,environment.d,eza,fish/{completions,conf.d,functions,themes},ghostty,helix/themes,kitty,lazygit,micro/colorschemes,mpv/{scripts,script-opts},nvim/{lua/plugins,after/ftplugin},tig,tmux/config,xplr/plugins,yazi}
     mkdir -p ~/.local/{bin,share/mc/skins,etc}
     mkdir -p ~/.vim/pack/vendor/start
     mkdir -p ~/.zsh
@@ -86,3 +86,9 @@ The next time I stow the cfg directory, the symbolic link to the zsh-autosuggest
 ### Shell Tooling Setup
 
 - [BASH Code Reviews](https://microsoft.github.io/code-with-engineering-playbook/code-reviews/recipes/bash/)
+
+### ZSH Configs
+
+- [grml](https://grml.org/zsh/)
+- [Zsh without the bloat: a minimal .zshrc](https://terminal.ninja/guides/zsh-without-the-bloat/)
+- [sensible, minimal .zshrc](https://gist.github.com/scottstanfield/fa1085c225069160225d18b1dc16ee1c)
