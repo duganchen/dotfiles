@@ -43,7 +43,7 @@ vim.pack.add({
 -- Code is from:
 -- https://github.com/HiPhish/rainbow-delimiters.nvim/discussions/130
 local big_rainbow = function(bufnr)
-	-- My current use case is 20mb MAME datfiles
+	-- Use the local strategy for every file above, let's say for now, 10mb
 	local max_size = 10 * 1024 * 1024
 	local ok, stats = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(bufnr))
 	if ok and stats and stats.size > max_size then
@@ -55,7 +55,7 @@ end
 vim.g.rainbow_delimiters = {
 	strategy = {
 		[''] = 'rainbow-delimiters.strategy.global',
-		-- My use for this is is 20MB MAME datfiles
+		-- My current use case for this is 20MB MAME datfiles
 		xml = big_rainbow
 	}
 }
