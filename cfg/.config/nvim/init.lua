@@ -14,7 +14,7 @@
 -- and Oil instead of mini.files.
 
 vim.pack.add({
-	{ src = "https://github.com/catppuccin/nvim.git",         name = "catppuccin" },
+	{ src = "https://github.com/catppuccin/nvim.git", name = "catppuccin" },
 	"https://github.com/neovim/nvim-lspconfig.git",
 	-- still want this Tim Pope plugin
 	"https://github.com/tpope/vim-sleuth.git",
@@ -39,6 +39,26 @@ vim.pack.add({
 
 	"https://github.com/stevearc/oil.nvim.git"
 })
+
+-- Code is from:
+-- https://github.com/HiPhish/rainbow-delimiters.nvim/discussions/130
+local big_rainbow = function(bufnr)
+	-- My current use case is 20mb MAME datfiles
+	local max_size = 10 * 1024 * 1024
+	local ok, stats = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(bufnr))
+	if ok and stats and stats.size > max_size then
+		return 'rainbow-delimiters.strategy.local'
+	end
+	return 'rainbow-delimiters.strategy.global'
+end
+
+vim.g.rainbow_delimiters = {
+	strategy = {
+		[''] = 'rainbow-delimiters.strategy.global',
+		-- My use for this is is 20MB MAME datfiles
+		xml = big_rainbow
+	}
+}
 
 require("lazydev").setup({
 	library = {
