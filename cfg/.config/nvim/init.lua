@@ -297,6 +297,9 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 	end,
 })
 
+-- Because I keep accidentally wq'<enter> and getting files named '
+vim.cmd.cabbrev("wq'", "wq")
+
 require('plugins.conform')
 require('plugins.diagnostics')
 require('plugins.minibufremove')
