@@ -244,9 +244,6 @@ vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.o.foldtext = ""
 vim.opt.foldcolumn = "1"
 
-vim.opt.timeoutlen = 300
-vim.o.updatetime = 250
-
 -- https://www.lazyvim.org/configuration/general
 vim.opt.fillchars = {
 	foldopen = "",
@@ -256,6 +253,9 @@ vim.opt.fillchars = {
 	diff = "╱",
 	eob = " ",
 }
+
+vim.opt.timeoutlen = 300
+vim.o.updatetime = 250
 
 -- More cargo-culting from Kickstart
 vim.loader.enable()
