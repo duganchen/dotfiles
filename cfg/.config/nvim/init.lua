@@ -40,26 +40,6 @@ vim.pack.add({
 	"https://github.com/stevearc/oil.nvim.git"
 })
 
--- Code is from:
--- https://github.com/HiPhish/rainbow-delimiters.nvim/discussions/130
-local big_rainbow = function(bufnr)
-	-- Use the local strategy for every file above, let's say for now, 10mb
-	local max_size = 10 * 1024 * 1024
-	local ok, stats = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(bufnr))
-	if ok and stats and stats.size > max_size then
-		return 'rainbow-delimiters.strategy.local'
-	end
-	return 'rainbow-delimiters.strategy.global'
-end
-
-vim.g.rainbow_delimiters = {
-	strategy = {
-		[''] = 'rainbow-delimiters.strategy.global',
-		-- My current use case for this is 20MB MAME datfiles
-		xml = big_rainbow
-	}
-}
-
 require("lazydev").setup({
 	library = {
 		path = "${3rd}/luv/library",
@@ -306,5 +286,9 @@ require('plugins.diagnostics')
 require('plugins.minibufremove')
 require('plugins.miniclue')
 require('plugins.textobjects')
+
+-- This needs to go before plugins.treesitter to work.
+require('plugins.bigxml')
+
 require('plugins.treesitter')
 require('plugins.minipairs')
