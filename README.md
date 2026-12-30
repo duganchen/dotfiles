@@ -2,28 +2,36 @@
 
 Start by making sure the appropriate directories exist:
 
-    mkdir -p ~/.config/{bat/themes,environment.d,eza,fish/{completions,conf.d,functions,themes},ghostty,helix/themes,kitty,lazygit,micro/colorschemes,mpv/{scripts,script-opts},nvim/{lua/plugins,after/ftplugin},tig,tmux/config,xplr/plugins,yazi}
-    mkdir -p ~/.local/{bin,share/mc/skins,etc}
-    mkdir -p ~/.vim/pack/vendor/start
-    mkdir -p ~/.zsh
+```bash
+mkdir -p ~/.config/{bat/themes,environment.d,eza,fish/{completions,conf.d,functions,themes},ghostty,helix/themes,kitty,lazygit,micro/colorschemes,mpv/{scripts,script-opts},nvim/{lua/plugins,after/ftplugin},tig,tmux/config,xplr/plugins,yazi}
+mkdir -p ~/.local/{bin,share/mc/skins,etc}
+mkdir -p ~/.vim/pack/vendor/start
+mkdir -p ~/.zsh
+```
 
 Install them with GNU stow:
 
-    stow -t ~ cfg
+```bash
+stow -t ~ cfg
+```
 
 I use a GNOME desktop on Fedora. The terminal is a Catppuccin Macchiato Ghostty (which has OOTB support for NERD
 symbols) with fish, tide, mpv, yazi, fnm, etc.
 
 ## FISH
 
-    fish_config theme save catppuccin-macchiato --color-theme dark
+```fish
+fish_config theme save catppuccin-macchiato --color-theme dark
+```
 
 My "fisher list":
 
-    jorgebucaran/fisher
-    jorgebucaran/autopair.fish
-    plttn/tide@v7
-    jocelynthode/catppuccin-tide
+```text
+jorgebucaran/fisher
+jorgebucaran/autopair.fish
+plttn/tide@v7
+jocelynthode/catppuccin-tide
+```
 
 Note that the Tide prompt is a [maintained fork](https://github.com/plttn/tide).
 
@@ -36,9 +44,11 @@ Meld is my difftool and mergetool. Set it as your mergetool, and the difftool wi
 For my credential helper, I use libsecret on Linux (and keychain when I used OS X). This works on Fedora (and note that
 the credential helper is an executable):
 
-    sudo dnf install git-credential-libsecret
-    git config --global credential.helper /usr/libexec/git-core/git-credential-libsecret
-    git config --global merge.tool nvimdiff
+```bash
+sudo dnf install git-credential-libsecret
+git config --global credential.helper /usr/libexec/git-core/git-credential-libsecret
+git config --global merge.tool nvimdiff
+```
 
 ## "Plugin Manager" Explanation
 
@@ -47,13 +57,32 @@ There are a lot of "plugin managers" that just clone stuff from git. Here's my s
 
 I would do the following:
 
-    git submodule add git@github.com:zsh-users/zsh-autosuggestions.git subrepos/zsh-autosuggestions
-    mkdir -p cfg/.zsh
-    cd cfg/.zsh
-    ln -s ../../subrepos/zsh-autosuggestions
+```bash
+git submodule add git@github.com:zsh-users/zsh-autosuggestions.git subrepos/zsh-autosuggestions
+mkdir -p cfg/.zsh
+cd cfg/.zsh
+ln -s ../../subrepos/zsh-autosuggestions
+```
 
 The next time I stow the cfg directory, the symbolic link to the zsh-autosuggestions repo gets installed to
 ~/.zsh/zsh-autosuggestions, where I want it.
+
+### Editor Quirks
+
+I set VSCode up to indent Markdown by two spaces (in keeping with both) neovim and prettier's default. In Ctrl+Shift+P
+-> Preferences: Open User Settings (JSON):
+
+```json
+"[markdown]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+}
+```
+
+For code blocks, use a fenced code block and specify the language. Or indent twice.
+
+My vim setup uses mini-surround plugin, so I need its key sequence to surround something with quotes or brackets. For
+the backticks, use Ctrl+V to select the code block, then sa?
 
 ## Links (for reference)
 
